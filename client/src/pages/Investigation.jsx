@@ -19,7 +19,7 @@ const [accusing, setAccusing] = useState(false);
     const fetchMystery = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/cases/${id}`
+          `https://ai-mystery-room-1-nfco.onrender.com/api/cases/${id}`
         );
 
         setMystery(response.data.mysteryCase);
@@ -38,7 +38,7 @@ const handleDiscoverClue = async (clueId) => {
     setDiscovering(true);
 
     const response = await axios.post(
-      `http://localhost:5000/api/cases/${id}/clues/${clueId}/discover`
+      `https://ai-mystery-room-1-nfco.onrender.com/api/cases/${id}/clues/${clueId}/discover`
     );
 
     setMystery((previous) => ({
@@ -62,7 +62,7 @@ const handleGetHint = async () => {
     setGettingHint(true);
 
     const response = await axios.post(
-      `http://localhost:5000/api/cases/${id}/hints`
+      `https://ai-mystery-room-1-nfco.onrender.com/api/cases/${id}/hints`
     );
 
     setHint(response.data.hint);
@@ -89,7 +89,7 @@ const handleAccuse = async () => {
     setAccusing(true);
 
     const response = await axios.post(
-      `http://localhost:5000/api/cases/${id}/accuse`,
+      `https://ai-mystery-room-1-nfco.onrender.com/api/cases/${id}/accuse`,
       { suspectId: selectedSuspect }
     );
 

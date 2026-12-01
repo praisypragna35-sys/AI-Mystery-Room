@@ -13,7 +13,7 @@ function Results() {
     const fetchResult = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/cases/${id}/result`
+          `https://ai-mystery-room-1-nfco.onrender.com/api/cases/${id}/result`
         );
 
         setResult(response.data.result);

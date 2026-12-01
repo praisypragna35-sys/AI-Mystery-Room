@@ -10,7 +10,7 @@ function CreateMystery() {
   const handleGenerate = async () => {
    try {
     const response = await axios.post(
-      "http://localhost:5000/api/cases",
+      "https://ai-mystery-room-1-nfco.onrender.com/api/cases",
       {
         premise,
         difficulty,
