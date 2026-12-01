@@ -1,0 +1,210 @@
+
+/* MAIN PAGE */
+.create-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #30334b 0%, transparent 55%),
+    linear-gradient(145deg, #090b12, #111522 55%, #090b12);
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* NAVIGATION */
+.create-navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(197, 164, 109, 0.2);
+  background: rgba(10, 12, 20, 0.6);
+}
+
+.create-navbar h2 {
+  color: #e7c17d;
+  letter-spacing: 4px;
+  font-size: 20px;
+  font-family: 'Playfair Display', serif;
+}
+
+.create-navbar span {
+  color: #b5b7c2;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* MAIN CONTENT */
+.create-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 90px 25px 100px;
+  text-align: center;
+}
+
+.create-label {
+  color: #d4ad70;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
+}
+
+.create-container h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 66px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  background: linear-gradient(120deg, #fff2d6, #c5a46d, #f5dfb1);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+.create-description {
+  color: #aeb3c1;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 50px;
+}
+
+/* FORM CARD */
+.form-section {
+  text-align: left;
+  padding: 38px;
+  border: 1px solid rgba(197, 164, 109, 0.3);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(31, 36, 51, 0.95),
+    rgba(17, 21, 32, 0.95)
+  );
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+}
+
+.form-section label {
+  display: block;
+  color: #e2c28d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* TEXT AREA */
+.form-section textarea {
+  display: block;
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  padding: 20px;
+  margin-bottom: 35px;
+  border: 1px solid #3b4356;
+  border-radius: 12px;
+  background: #101522;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-section textarea::placeholder {
+  color: #777f90;
+}
+
+.form-section textarea:focus {
+  border-color: #c5a46d;
+  box-shadow: 0 0 20px rgba(197, 164, 109, 0.12);
+}
+
+/* DIFFICULTY CARDS */
+.difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 35px;
+}
+
+.difficulty-options button {
+  padding: 20px 12px;
+  border: 1px solid #3b4356;
+  border-radius: 12px;
+  background: #111725;
+  color: #b8bdc9;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.difficulty-options button:hover {
+  border-color: #c5a46d;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.difficulty-options button.active {
+  background: linear-gradient(135deg, #c5a46d, #e6c58f);
+  color: #15151a;
+  border-color: #e6c58f;
+  box-shadow: 0 5px 25px rgba(197, 164, 109, 0.2);
+}
+
+/* GENERATE BUTTON */
+.generate-button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #c5a46d, #f0d5a2);
+  color: #17151a;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.generate-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(197, 164, 109, 0.3);
+}
+
+.generate-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+  .create-navbar {
+    padding: 0 20px;
+  }
+
+  .create-navbar h2 {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .create-navbar span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .create-container {
+    padding: 65px 18px;
+  }
+
+  .form-section {
+    padding: 24px 18px;
+  }
+
+  .difficulty-options {
+    gap: 8px;
+  }
+
+  .difficulty-options button {
+    padding: 16px 5px;
+    font-size: 13px;
+  }
+}
