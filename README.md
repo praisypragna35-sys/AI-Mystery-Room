@@ -11,6 +11,37 @@ Built using React, Node.js, Express, MongoDB, and Google's Gemini AI.
 **GitHub Repository:** https://github.com/praisypragna35-sys/AI-Mystery-Room
 
 ## ✨ Features
+## 📸 Project Preview
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Home Page Features
+![Home Features](screenshots/home-features.png)
+
+### Mystery Clues
+![Clues](screenshots/clues.png)
+
+### Choosing a Mystery
+![Choosing Mystery](screenshots/coosing-mystery.png)
+
+### Create Mystery
+![Create Mystery](screenshots/create-mystery.png.png)
+
+### Investigation
+![Investigation](screenshots/title-story-suspects.png)
+
+### Clue Accusation
+![Clue Accusation](screenshots/clues-accusation.png)
+
+### Score
+![Score](screenshots/score.png)
+
+### Results
+![Results](screenshots/results.png)
+
+---
+
 
 - **AI-Generated Mysteries:** Generate unique mystery cases using Google Gemini AI.
 - **Custom Mystery Creation:** Enter your own mystery premise.
