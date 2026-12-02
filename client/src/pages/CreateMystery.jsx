@@ -5,9 +5,33 @@ import { useNavigate } from "react-router-dom";
 function CreateMystery() {
   const [premise, setPremise] = useState("");
   const [difficulty, setDifficulty] = useState("easy");
+  const [isGenerating, setIsGenerating] = useState(false);
   const navigate = useNavigate();
-
+  
+const readyMadeMysteries = [
+  {
+    title: "The Missing Diamond",
+    premise: "A priceless diamond disappears from a locked museum during a private exhibition. Five people had access to the gallery, and everyone has a secret."
+  },
+  {
+    title: "The Mansion Murder",
+    premise: "A wealthy businessman is found dead inside his locked mansion. Five family members were present that night, and each has a possible motive."
+  },
+  {
+    title: "The Vanishing Guest",
+    premise: "A hotel guest mysteriously disappears from a locked room. The security cameras show nobody entering or leaving, but someone is hiding the truth."
+  },
+  {
+    title: "The Stolen Exam Paper",
+    premise: "An important examination paper disappears from a locked college office just hours before the exam. Several students and staff members are suspects."
+  },
+  {
+    title: "The Midnight Train Mystery",
+    premise: "A valuable suitcase disappears during an overnight train journey. Six passengers have suspicious stories, but only one knows what happened."
+  }
+];
   const handleGenerate = async () => {
+   setIsGenerating(true);
    try {
     const response = await axios.post(
       "https://ai-mystery-room-1-nfco.onrender.com/api/cases",
@@ -30,6 +54,9 @@ function CreateMystery() {
       "Failed to generate mystery. Please try again."
     );
   }
+  finally {
+  setIsGenerating(false);
+}
 };
 
   return (
@@ -50,6 +77,24 @@ function CreateMystery() {
         </p>
 
         <div className="form-section">
+            <div className="ready-mysteries">
+  <label>CHOOSE A READY-MADE MYSTERY</label>
+
+  <div className="mystery-options">
+    {readyMadeMysteries.map((mystery) => (
+      <button
+        key={mystery.title}
+        type="button"
+        className={`mystery-option ${
+          premise === mystery.premise ? "selected" : ""
+        }`}
+        onClick={() => setPremise(mystery.premise)}
+      >
+        {mystery.title}
+      </button>
+    ))}
+  </div>
+</div>
           <label>YOUR MYSTERY PREMISE</label>
 
           <textarea
@@ -83,13 +128,13 @@ function CreateMystery() {
             </button>
           </div>
 
-          <button
-            className="generate-button"
-            onClick={handleGenerate}
-            disabled={!premise.trim()}
-          >
-            Generate Mystery →
-          </button>
+        <button
+  className="generate-button"
+  onClick={handleGenerate}
+  disabled={!premise.trim() || isGenerating}
+>
+  {isGenerating ? "Generating Your Mystery..." : "Generate Mystery →"}
+</button>
         </div>
       </main>
     </div>

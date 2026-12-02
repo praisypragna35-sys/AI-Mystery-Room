@@ -10,7 +10,10 @@ const PORT = process.env.PORT || 5000;
 // Allow communication with our React frontend
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://ai-mystery-room-mu-eight.vercel.app",
+    ],
   })
 );
 

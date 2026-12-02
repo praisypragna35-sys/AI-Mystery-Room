@@ -208,3 +208,46 @@
     font-size: 13px;
   }
 }
+.ready-mysteries {
+  margin-bottom: 25px;
+}
+
+.ready-mysteries > label {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.mystery-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mystery-option {
+  padding: 15px;
+  background: #151923;
+  color: #d8d8df;
+  border: 1px solid #343a49;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: left;
+  transition: 0.3s ease;
+}
+
+.mystery-option:hover {
+  border-color: #d4af65;
+  color: #d4af65;
+  transform: translateY(-2px);
+}
+
+.mystery-option.selected {
+  background: #292316;
+  border-color: #d4af65;
+  color: #e8c77e;
+}
+
+@media (max-width: 600px) {
+  .mystery-options {
+    grid-template-columns: 1fr;
+  }
+}
